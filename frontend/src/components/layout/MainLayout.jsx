@@ -5,42 +5,16 @@ function MainLayout({ children }) {
   return (
     
     
-    <div className="
-  min-h-screen
-  bg-gradient-to-br
-  from-slate-50
-  via-blue-50/30
-  to-slate-100
-  px-3
-  pt-3
-  pb-24
-  sm:px-5
-  sm:pt-5
-  md:pb-5
-  lg:p-6
-">
-  <div className="fixed inset-0 pointer-events-none opacity-[0.4]">
-  <div className="absolute top-[-200px] left-[-200px] w-[600px] h-[600px] bg-blue-200 rounded-full blur-[120px]" />
-  <div className="absolute bottom-[-200px] right-[-200px] w-[600px] h-[600px] bg-indigo-200 rounded-full blur-[140px]" />
-</div>
+    <div className="forge-app min-h-screen px-3 pb-24 pt-3 sm:px-5 sm:pt-5 md:pb-5 lg:p-6">
       <div
-        className="
-        max-w-[1750px]
-        mx-auto
-        flex
-        flex-col
-        md:flex-row
-        items-start
-        gap-4
-        md:gap-6
-        "
+        className="mx-auto flex max-w-[1750px] flex-col items-start gap-4 md:flex-row md:gap-5"
       >
         <Sidebar />
 
-        <main className="w-full min-w-0 flex-1 md:w-auto">
+        <main className="forge-canvas w-full min-w-0 flex-1 md:w-auto">
           <Navbar />
 
-          <div className="mt-4">
+          <div className="forge-page mt-4">
             {children}
           </div>
         </main>

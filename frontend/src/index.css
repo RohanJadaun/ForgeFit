@@ -59,3 +59,149 @@ html[data-theme="dark"] .shadow-sm,
 html[data-theme="dark"] .shadow-xl { --tw-shadow-color: #02061780; }
 html[data-theme="dark"] .bg-gradient-to-br.from-slate-50 { background-color: #0b1220; }
 html[data-theme="dark"] .pointer-events-none.opacity-\[0\.4\] { opacity: 0.08; }
+
+/* Calm, editorial fitness workspace inspired by the supplied dashboard reference. */
+.forge-app {
+  --forge-accent: #d96443;
+  --forge-accent-deep: #b94f35;
+  min-height: 100vh;
+  background: #dedddb;
+  color: #242424;
+}
+
+.forge-canvas {
+  min-height: calc(100vh - 3rem);
+  padding: clamp(1rem, 2.4vw, 2rem);
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  border-radius: 32px;
+  background: #f8f8f7;
+  box-shadow: 0 18px 55px rgba(35, 34, 33, 0.08);
+}
+
+.forge-sidebar {
+  width: 228px;
+  padding: 0;
+}
+
+.forge-sidebar-panel {
+  min-height: calc(100vh - 3rem);
+  background: linear-gradient(160deg, #626262, #3a3a3a 76%);
+  box-shadow: 0 16px 40px rgba(30, 30, 30, 0.2);
+}
+
+.forge-brand-mark,
+.forge-summary-icon {
+  background: var(--forge-accent);
+  box-shadow: 0 5px 15px rgba(217, 100, 67, 0.25);
+}
+
+.forge-nav-link {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.forge-nav-link.is-active {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.forge-goal-panel {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.forge-goal-progress {
+  background: var(--forge-accent);
+}
+
+.forge-goal-button {
+  background: var(--forge-accent);
+  color: white;
+}
+
+.forge-goal-button:hover {
+  background: var(--forge-accent-deep);
+}
+
+.forge-mobile-nav {
+  border-color: #e7e5e3;
+  background: rgba(248, 248, 247, 0.96);
+  box-shadow: 0 -8px 24px rgba(38, 35, 32, 0.08);
+  backdrop-filter: blur(16px);
+}
+
+.forge-accent-text,
+.forge-app .text-blue-500,
+.forge-app .text-blue-600,
+.forge-app .text-blue-700 {
+  color: var(--forge-accent);
+}
+
+.forge-app .bg-blue-500,
+.forge-app .bg-blue-600 {
+  background-color: var(--forge-accent);
+}
+
+.forge-app .hover\:bg-blue-700:hover {
+  background-color: var(--forge-accent-deep);
+}
+
+.forge-app .border-blue-200,
+.forge-app .border-blue-300 {
+  border-color: #edc4b8;
+}
+
+.forge-app .bg-blue-50 {
+  background-color: #fbefeb;
+}
+
+.forge-app .bg-white {
+  border-color: #eae9e7;
+  box-shadow: 0 8px 24px rgba(37, 35, 33, 0.045);
+}
+
+.forge-app button,
+.forge-app a {
+  transition-duration: 180ms;
+}
+
+.forge-app button:focus-visible,
+.forge-app a:focus-visible,
+.forge-app input:focus-visible,
+.forge-app textarea:focus-visible {
+  outline-color: var(--forge-accent);
+}
+
+@media (max-width: 767px) {
+  .forge-canvas {
+    min-height: auto;
+    padding: 1rem;
+    border-radius: 26px;
+  }
+}
+
+html[data-theme="dark"] .forge-app {
+  background: #171717;
+}
+
+html[data-theme="dark"] .forge-canvas {
+  border-color: #343434;
+  background: #222;
+}
+
+html[data-theme="dark"] .forge-app .bg-white {
+  border-color: #393939;
+  background-color: #292929;
+}
+
+html[data-theme="dark"] .forge-app .bg-slate-50,
+html[data-theme="dark"] .forge-app .bg-slate-100 {
+  background-color: #303030;
+}
+
+html[data-theme="dark"] .forge-app .text-slate-950 {
+  color: #f3f2f0;
+}
+
+html[data-theme="dark"] .forge-app .bg-\[\#f1f0ee\] {
+  background-color: #303030;
+}

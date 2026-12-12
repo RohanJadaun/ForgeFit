@@ -24,7 +24,7 @@ function NutritionSummary({ nutrition }) {
         totalMacros === 0
           ? 0
           : Math.round((protein / totalMacros) * 100),
-      color: "#2563eb",
+      color: "#d96443",
     },
 
     {

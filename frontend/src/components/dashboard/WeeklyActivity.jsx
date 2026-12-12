@@ -137,8 +137,8 @@ function WeeklyActivity({ activity = [] }) {
                     key={index}
                     fill={
                       entry.active
-                      ? "#2563eb"
-                      : "#dbeafe"
+                      ? "#d96443"
+                      : "#ead6d0"
                     }
                   />
 
