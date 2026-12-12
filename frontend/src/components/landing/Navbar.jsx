@@ -1,190 +1,46 @@
-import { useEffect, useState } from "react";
-import { Dumbbell, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { Activity, ArrowUpRight, Menu, X } from "lucide-react";
+
+const links = [
+  { title: "About", href: "#features" },
+  { title: "Features", href: "#dashboard-preview" },
+  { title: "AI Coach", href: "#ai" },
+  { title: "Plans", href: "#pricing" },
+];
 
 function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
-  const links = [
-    {
-      title: "Features",
-      href: "#features",
-    },
-    {
-      title: "AI Coach",
-      href: "#ai",
-    },
-    {
-      title: "Pricing",
-      href: "#pricing",
-    },
-    {
-      title: "Contact",
-      href: "#footer",
-    },
-  ];
 
   return (
-    <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/90 backdrop-blur-xl border-b border-slate-200 shadow-sm"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
+    <header className="forge-hero-nav relative z-20 flex flex-wrap items-center justify-between gap-4 border-b border-black/10 py-4 sm:py-5">
+      <a href="/" className="flex items-center gap-2.5" aria-label="ForgeFit home">
+        <span className="forge-nav-mark flex h-9 w-9 items-center justify-center rounded-full"><Activity size={18} /></span>
+        <span className="text-lg font-semibold tracking-tight text-slate-950">ForgeFit</span>
+      </a>
 
-        {/* Logo */}
+      <nav aria-label="Landing page" className="hidden items-center gap-8 md:flex">
+        {links.map((link) => <a key={link.title} href={link.href} className="text-sm font-medium text-slate-700 transition hover:text-slate-950">{link.title}</a>)}
+      </nav>
 
-        <a
-          href="/"
-          className="flex items-center gap-3"
-        >
-          <div className="w-11 h-11 rounded-2xl bg-blue-600 flex items-center justify-center shadow-md">
-            <Dumbbell
-              className="text-white"
-              size={20}
-            />
-          </div>
-
-          <div>
-            <h2 className="text-xl font-bold text-slate-900">
-              ForgeFit
-            </h2>
-
-            <p className="text-xs text-slate-500 -mt-1">
-              AI Fitness Platform
-            </p>
-          </div>
-        </a>
-
-        {/* Desktop Navigation */}
-
-        <nav className="hidden lg:flex items-center gap-8">
-          {links.map((link) => (
-            <a
-              key={link.title}
-              href={link.href}
-              className="
-                text-slate-600
-                font-medium
-                transition
-                hover:text-blue-600
-              "
-            >
-              {link.title}
-            </a>
-          ))}
-        </nav>
-
-        {/* Desktop Buttons */}
-
-        <div className="hidden lg:flex items-center gap-3">
-
-          <a href="/login"
-            className="
-              px-5
-              py-2.5
-              rounded-xl
-              border
-              border-slate-200
-              hover:bg-slate-50
-              transition
-            "
-          >
-            Login
-          </a>
-
-          <a href="/register"
-            className="
-              px-5
-              py-2.5
-              rounded-xl
-              bg-blue-600
-              hover:bg-blue-700
-              text-white
-              font-semibold
-              shadow-sm
-              transition
-            "
-          >
-            Get Started
-          </a>
-
-        </div>
-
-        {/* Mobile Toggle */}
-
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden text-slate-700"
-        >
-          {mobileOpen ? (
-            <X size={28} />
-          ) : (
-            <Menu size={28} />
-          )}
-        </button>
-
+      <div className="hidden items-center gap-3 md:flex">
+        <a href="/login" className="rounded-full px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:bg-black/5">Log in</a>
+        <a href="/register" className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800">Get started <ArrowUpRight size={15} /></a>
       </div>
 
-      {/* Mobile Menu */}
+      <button type="button" onClick={() => setMobileOpen((open) => !open)} aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} className="flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/60 text-slate-900 md:hidden">
+        {mobileOpen ? <X size={19} /> : <Menu size={19} />}
+      </button>
 
       {mobileOpen && (
-        <div className="lg:hidden bg-white border-t border-slate-200 shadow-sm">
-          <div className="px-6 py-6 flex flex-col gap-5">
-
-            {links.map((link) => (
-              <a
-                key={link.title}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="
-                  text-slate-700
-                  font-medium
-                "
-              >
-                {link.title}
-              </a>
-            ))}
-
-            <a href="/login" onClick={() => setMobileOpen(false)}
-              className="
-                py-3
-                rounded-xl
-                border
-                border-slate-200
-              "
-            >
-              Login
-            </a>
-
-            <a href="/register" onClick={() => setMobileOpen(false)}
-              className="
-                py-3
-                rounded-xl
-                bg-blue-600
-                text-white
-                font-semibold
-              "
-            >
-              Get Started
-            </a>
-
+        <nav aria-label="Mobile landing page" className="basis-full rounded-2xl border border-black/10 bg-white/90 p-4 shadow-lg backdrop-blur md:hidden">
+          <div className="flex flex-col gap-1">
+            {links.map((link) => <a key={link.title} href={link.href} onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-2.5 text-sm font-medium text-slate-800 hover:bg-slate-100">{link.title}</a>)}
+            <div className="mt-2 grid grid-cols-2 gap-2 border-t border-slate-200 pt-3">
+              <a href="/login" onClick={() => setMobileOpen(false)} className="rounded-xl border border-slate-200 px-3 py-2.5 text-center text-sm font-medium">Log in</a>
+              <a href="/register" onClick={() => setMobileOpen(false)} className="rounded-xl bg-slate-950 px-3 py-2.5 text-center text-sm font-semibold text-white">Get started</a>
+            </div>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );

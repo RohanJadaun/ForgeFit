@@ -1,391 +1,116 @@
 import { motion } from "framer-motion";
-import {
-  ArrowRight,
-  Sparkles,
-  Activity,
-  Dumbbell,
-  Apple,
-  Brain,
-  Flame,
-  TrendingUp,
-  Play,
-  Star,
-} from "lucide-react";
+import { Activity, ArrowRight, BrainCircuit, Play, Target, TrendingUp } from "lucide-react";
+import Navbar from "./Navbar";
+
+const highlights = [
+  { icon: BrainCircuit, text: "Insights shaped around your training" },
+  { icon: TrendingUp, text: "See your progress build week by week" },
+  { icon: Target, text: "Plans that stay focused on your goals" },
+];
 
 function Hero() {
-  const stats = [
-    {
-      value: "Log",
-      label: "workout sessions",
-    },
-    {
-      value: "Track",
-      label: "meals and macros",
-    },
-    {
-      value: "Review",
-      label: "your progress",
-    },
-  ];
-
   return (
-    <section className="relative overflow-hidden pt-36 pb-24">
+    <section className="forge-landing-hero px-4 pb-16 pt-24 sm:px-6 lg:px-8 lg:pb-20">
+      <div className="forge-landing-shell mx-auto max-w-[1440px] overflow-hidden rounded-[30px] px-5 pb-5 pt-2 sm:rounded-[38px] sm:px-8 sm:pb-8 lg:px-10 lg:pb-10">
+        <Navbar />
 
-      {/* Background */}
-
-      <div className="absolute inset-0 -z-20 bg-gradient-to-br from-blue-50 via-white to-slate-100" />
-
-      <div className="absolute -top-44 -left-44 w-[520px] h-[520px] bg-blue-300/20 blur-[140px] rounded-full" />
-
-      <div className="absolute top-52 right-[-180px] w-[450px] h-[450px] bg-indigo-300/20 blur-[130px] rounded-full" />
-
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
-
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-
-          {/* LEFT */}
-
+        <div className="grid items-end gap-8 pb-8 pt-12 lg:grid-cols-12 lg:gap-10 lg:pb-10 lg:pt-16">
           <motion.div
-            initial={{ opacity: 0, y: 60 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: .8 }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-6"
           >
-
-            <div className="inline-flex items-center gap-2 bg-blue-100 text-blue-700 rounded-full px-4 py-2 text-sm font-semibold mb-6">
-              <Sparkles size={16} />
-              Fitness Tracking Portfolio Demo
-            </div>
-
-            <h1 className="text-6xl lg:text-7xl font-black leading-[1.05] text-slate-900">
-
-              Train
-              <br />
-
-              <span className="text-blue-600">
-                Smarter.
-              </span>
-
-              <br />
-
-              Track
-              <br />
-
-                Progress.
-
-            </h1>
-
-            <p className="mt-8 text-lg text-slate-600 leading-8 max-w-xl">
-              Log workouts, nutrition, and body measurements, then explore coaching suggestions based on your entries. Model-generated replies are optional; the built-in coach works without an API key.
+            <p className="mb-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-slate-600">
+              <span className="forge-live-dot h-2 w-2 rounded-full" />
+              A clearer way to train
             </p>
-
-            <div className="flex flex-wrap gap-4 mt-10">
-
-              <a href="/register" className="px-7 py-4 rounded-2xl bg-blue-600 text-white font-semibold flex items-center gap-2 hover:bg-blue-700 transition">
-
-                Try the Demo
-
-                <ArrowRight size={18} />
-
+            <h1 className="max-w-3xl font-serif text-[3.4rem] font-medium leading-[0.98] tracking-[-0.055em] text-[#111315] sm:text-6xl lg:text-[5.35rem]">
+              Train smarter.<br />
+              Get stronger.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
+              Workouts, nutrition, and progress in one place, with coaching that adapts to the habits you build.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="/register" className="forge-landing-primary inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white">
+                Get started <ArrowRight size={17} />
               </a>
-
-              <a href="#dashboard-preview" className="px-7 py-4 rounded-2xl border border-slate-300 bg-white hover:bg-slate-50 flex items-center gap-2 font-semibold">
-
-                <Play size={18} />
-
-                Live Demo
-
+              <a href="#dashboard-preview" className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white/55 px-6 py-3.5 text-sm font-semibold text-slate-800 transition hover:bg-white">
+                <Play size={16} /> Explore the app
               </a>
-
             </div>
-
-            {/* Stats */}
-
-            <div className="grid grid-cols-3 gap-6 mt-16">
-
-              {stats.map((item) => (
-
-                <div key={item.label}>
-
-                  <h2 className="text-3xl font-bold text-slate-900">
-                    {item.value}
-                  </h2>
-
-                  <p className="text-sm text-slate-500 mt-1">
-                    {item.label}
-                  </p>
-
-                </div>
-
-              ))}
-
-            </div>
-
           </motion.div>
 
-          {/* RIGHT */}
-
-          <motion.div
-            initial={{ opacity: 0, x: 80 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: .9 }}
-            className="relative"
-          >
-
-            {/* Main Dashboard */}
-
-            <div className="bg-white rounded-[34px] border border-slate-200 shadow-xl p-7">
-
-              <p className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">Sample dashboard preview · values are illustrative</p>
-
-              <div className="flex items-center justify-between mb-8">
-
-                <div>
-
-                  <p className="text-sm text-slate-500">
-                    Welcome Back
-                  </p>
-
-                  <h3 className="text-2xl font-bold text-slate-900">
-                    Rohan 👋
-                  </h3>
-
-                </div>
-
-                <div className="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center">
-
-                  <Brain
-                    className="text-white"
-                    size={26}
-                  />
-
-                </div>
-
-              </div>
-
-              {/* Metrics */}
-
-              <div className="grid grid-cols-2 gap-4">
-
-                <div className="bg-blue-50 rounded-2xl p-5">
-
-                  <Activity
-                    className="text-blue-600 mb-3"
-                    size={20}
-                  />
-
-                  <p className="text-sm text-slate-500">
-                    Today's Workout
-                  </p>
-
-                  <h2 className="text-3xl font-bold mt-1">
-                    82%
-                  </h2>
-
-                </div>
-
-                <div className="bg-orange-50 rounded-2xl p-5">
-
-                  <Flame
-                    className="text-orange-500 mb-3"
-                    size={20}
-                  />
-
-                  <p className="text-sm text-slate-500">
-                    Calories
-                  </p>
-
-                  <h2 className="text-3xl font-bold mt-1">
-                    2,140
-                  </h2>
-
-                </div>
-
-                <div className="bg-green-50 rounded-2xl p-5">
-
-                  <TrendingUp
-                    className="text-green-600 mb-3"
-                    size={20}
-                  />
-
-                  <p className="text-sm text-slate-500">
-                    Progress
-                  </p>
-
-                  <h2 className="text-3xl font-bold mt-1">
-                    +18%
-                  </h2>
-
-                </div>
-
-                <div className="bg-purple-50 rounded-2xl p-5">
-
-                  <Star
-                    className="text-purple-600 mb-3"
-                    size={20}
-                  />
-
-                  <p className="text-sm text-slate-500">
-                    Fitness Score
-                  </p>
-
-                  <h2 className="text-3xl font-bold mt-1">
-                    92
-                  </h2>
-
-                </div>
-
-              </div>
-
-              {/* AI Card */}
-
-              <div className="mt-6 rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-600 p-5 text-white">
-
-                <div className="flex items-center gap-3">
-
-                  <Brain size={20} />
-
-                  <h3 className="font-semibold">
-                    AI Coach Recommendation
-                  </h3>
-
-                </div>
-
-                <p className="mt-3 text-blue-100 leading-7">
-                  Example only: log workouts and progress to get suggestions based on your own entries.
-                </p>
-
-              </div>
-
-            </div>
-
-                        {/* Floating Workout Card */}
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="absolute -left-10 top-12 bg-white border border-slate-200 rounded-3xl shadow-xl p-5 w-64"
-            >
-              <div className="flex items-center gap-3">
-
-                <div className="w-11 h-11 rounded-xl bg-blue-100 flex items-center justify-center">
-                  <Dumbbell
-                    className="text-blue-600"
-                    size={18}
-                  />
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-slate-900">
-                    Push Workout
-                  </h3>
-
-                  <p className="text-xs text-slate-500">
-                    Chest • Shoulders • Triceps
-                  </p>
-                </div>
-
-              </div>
-
-              <div className="mt-5">
-
-                <div className="flex justify-between text-sm mb-2">
-                  <span>Completion</span>
-                  <span className="font-semibold">82%</span>
-                </div>
-
-                <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <div className="h-full w-[82%] rounded-full bg-blue-600" />
-                </div>
-
-              </div>
-            </motion.div>
-
-            {/* Floating Nutrition Card */}
-
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.6 }}
-              className="absolute -right-8 bottom-12 bg-white border border-slate-200 rounded-3xl shadow-xl p-5 w-64"
-            >
-
-              <div className="flex items-center gap-3">
-
-                <div className="w-11 h-11 rounded-xl bg-green-100 flex items-center justify-center">
-
-                  <Apple
-                    className="text-green-600"
-                    size={18}
-                  />
-
-                </div>
-
-                <div>
-
-                  <h3 className="font-semibold">
-                    Nutrition
-                  </h3>
-
-                  <p className="text-xs text-slate-500">
-                    Today's Macros
-                  </p>
-
-                </div>
-
-              </div>
-
-              <div className="space-y-4 mt-5">
-
-                <div>
-
-                  <div className="flex justify-between text-xs mb-1">
-                    <span>Protein</span>
-                    <span>145g</span>
-                  </div>
-
-                  <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                    <div className="h-full w-[82%] rounded-full bg-green-500" />
-                  </div>
-
-                </div>
-
-                <div>
-
-                  <div className="flex justify-between text-xs mb-1">
-                    <span>Carbs</span>
-                    <span>220g</span>
-                  </div>
-
-                  <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                    <div className="h-full w-[72%] rounded-full bg-yellow-500" />
-                  </div>
-
-                </div>
-
-                <div>
-
-                  <div className="flex justify-between text-xs mb-1">
-                    <span>Fat</span>
-                    <span>62g</span>
-                  </div>
-
-                  <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
-                    <div className="h-full w-[64%] rounded-full bg-pink-500" />
-                  </div>
-
-                </div>
-
-              </div>
-
-            </motion.div>
-
-          </motion.div>
-
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-6">
+            {highlights.map(({ icon: Icon, text }, index) => (
+              <motion.article
+                key={text}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.12 + index * 0.1, duration: 0.45 }}
+                className="forge-highlight-card flex min-h-36 flex-col justify-between rounded-[22px] p-5 sm:min-h-44 sm:p-5"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/5 text-slate-900"><Icon size={18} /></span>
+                <p className="mt-7 max-w-[17rem] text-sm font-medium leading-5 text-slate-900">{text}</p>
+              </motion.article>
+            ))}
+          </div>
         </div>
 
-      </div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.985 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.22, duration: 0.6 }}
+          className="forge-landing-visual relative min-h-[370px] overflow-hidden rounded-[24px] sm:min-h-[480px] sm:rounded-[30px] lg:min-h-[560px]"
+          aria-label="ForgeFit workout and progress preview"
+        >
+          <div className="forge-visual-glow forge-visual-glow-one" />
+          <div className="forge-visual-glow forge-visual-glow-two" />
+          <div className="absolute inset-0 opacity-30" aria-hidden="true">
+            <svg viewBox="0 0 1440 560" preserveAspectRatio="none" className="h-full w-full">
+              <path d="M0 390 C180 360 220 430 360 390 S560 290 700 340 880 430 1030 340 1240 250 1440 270" fill="none" stroke="white" strokeWidth="2" />
+              <path d="M0 425 C180 395 220 465 360 425 S560 325 700 375 880 465 1030 375 1240 285 1440 305" fill="none" stroke="white" strokeWidth="1" strokeDasharray="5 10" />
+            </svg>
+          </div>
 
+          <div className="relative flex min-h-[370px] flex-col justify-between p-6 sm:min-h-[480px] sm:p-9 lg:min-h-[560px] lg:p-12">
+            <div className="flex items-start justify-between gap-4">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/10 px-4 py-2 text-xs font-medium text-white backdrop-blur-md">
+                <Activity size={14} /> ForgeFit training overview
+              </div>
+              <span className="hidden rounded-full border border-white/20 bg-black/10 px-4 py-2 text-xs text-white/80 backdrop-blur-md sm:inline-flex">A little progress, every day</span>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_250px] sm:items-end lg:grid-cols-[minmax(0,1fr)_300px]">
+              <div className="max-w-xl text-white">
+                <p className="text-sm font-medium text-white/70">Your next session</p>
+                <h2 className="mt-2 font-serif text-4xl leading-tight tracking-tight sm:text-5xl lg:text-6xl">Make today<br />count.</h2>
+                <p className="mt-3 max-w-md text-sm leading-6 text-white/75">Build momentum with a plan that brings your training and recovery together.</p>
+              </div>
+
+              <div className="rounded-[22px] border border-white/20 bg-[#101819]/55 p-5 text-white shadow-2xl backdrop-blur-xl">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs text-white/60">Weekly activity</p>
+                    <p className="mt-1 text-2xl font-semibold">4 <span className="text-sm font-normal text-white/65">sessions</span></p>
+                  </div>
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-lime-300 text-slate-900"><TrendingUp size={20} /></div>
+                </div>
+                <div className="mt-5 flex h-14 items-end gap-2" aria-hidden="true">
+                  {[38, 58, 44, 82, 61, 100, 72].map((height, index) => <span key={index} className={`flex-1 rounded-full ${index === 5 ? "bg-lime-300" : "bg-white/30"}`} style={{ height: `${height}%` }} />)}
+                </div>
+                <div className="mt-3 flex justify-between text-[10px] uppercase tracking-wider text-white/50"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-slate-600 sm:text-sm">
+          <span>Train consistently. See what changes.</span>
+          <span className="font-medium">Workouts · Nutrition · Progress · Coaching</span>
+        </div>
+      </div>
     </section>
   );
 }

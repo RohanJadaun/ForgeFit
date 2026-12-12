@@ -9,6 +9,7 @@ const AuthCard = ({ children }) => {
       whileHover={{ y: -2 }}
       className="
         relative
+        forge-auth-card
         overflow-hidden
         rounded-[32px]
         border

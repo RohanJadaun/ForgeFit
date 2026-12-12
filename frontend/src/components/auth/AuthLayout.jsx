@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const AuthLayout = ({ hero, children, heroClassName = "" }) => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-cyan-50">
+    <div className="forge-auth min-h-screen bg-gradient-to-br from-slate-50 via-white to-cyan-50">
       <div className="mx-auto flex min-h-screen max-w-7xl items-center px-6 py-10 lg:px-10">
 
         <div className="grid w-full items-center gap-20 lg:grid-cols-12">

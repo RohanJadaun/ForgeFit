@@ -1,4 +1,3 @@
-import Navbar from "../components/landing/Navbar";
 import Hero from "../components/landing/Hero";
 import Features from "../components/landing/Features";
 import DashboardPreview from "../components/landing/DashboardPreview";
@@ -11,9 +10,7 @@ import Footer from "../components/landing/Footer";
 
 function Landing() {
   return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
-
-      <Navbar />
+    <div className="forge-landing min-h-screen bg-white overflow-x-hidden">
 
       <main>
 
